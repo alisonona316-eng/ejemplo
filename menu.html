@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;600&display=swap" rel="stylesheet">
+
+<style>
+body{
+    margin:0;
+    font-family:'Montserrat', sans-serif;
+    background: linear-gradient(180deg, #0a0a0a, #1a0000);
+    text-align:center;
+}
+
+/* CONTENEDOR */
+.menu{
+    margin-top:40px;
+}
+
+/* TÍTULO */
+h2{
+    color:#ff2a2a;
+    letter-spacing:3px;
+    margin-bottom:25px;
+}
+
+/* BOTONES */
+.boton{
+    display:block;
+    width:180px;
+    margin:15px auto;
+    padding:12px;
+    color:white;
+    text-decoration:none;
+
+    /* estilo Arctic */
+    background: rgba(255, 0, 0, 0.08);
+    border-radius:15px;
+    border:1px solid rgba(255,0,0,0.3);
+
+    transition: all 0.3s ease;
+}
+
+/* HOVER */
+.boton:hover{
+    background: rgba(255,0,0,0.2);
+    transform: scale(1.08);
+    box-shadow: 0 0 15px rgba(255,0,0,0.6);
+}
+
+/* CLICK */
+.boton:active{
+    transform: scale(0.95);
+}
+
+/* EFECTO BRILLO */
+.boton::before{
+    content:"";
+    position:absolute;
+    width:0;
+    height:100%;
+    left:0;
+    top:0;
+    background: rgba(255,0,0,0.2);
+    transition:0.4s;
+}
+
+.boton:hover::before{
+    width:100%;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="menu">
+    <h2>ARCTIC MONKEYS</h2>
+
+    <a class="boton" href="inicio.html" target="principal">Inicio</a>
+    <a class="boton" href="!DOCTYPE .html" target="principal">Historia</a>
+    <a class="boton" href="galeria.html" target="principal">Galería</a>
+    <a class="boton" href="videos audio.html" target="principal">Canciones Favoritas</a>
+    <a class="boton" href="Album.html" target="principal">Albúm</a>
+
+</div>
+
+</body>
+</html>

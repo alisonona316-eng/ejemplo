@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Álbumes</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+body{
+    margin:0;
+    background:#000;
+    font-family:'Poppins', sans-serif;
+    color:#fff;
+}
+
+.container{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(400px,1fr));
+    gap:40px;
+    padding:60px;
+}
+
+.card{
+    position:relative;
+    background:linear-gradient(145deg,#0d0d0d,#1a1a1a);
+    border-radius:20px;
+    padding:25px;
+    display:flex;
+    align-items:center;
+    overflow:hidden;
+    box-shadow:0 10px 30px rgba(0,0,0,0.6);
+}
+
+.vinyl{
+    position:absolute;
+    right:-70px;
+    width:220px;
+    height:220px;
+    border-radius:50%;
+    background:
+        radial-gradient(circle at center, #111 20%, #000 21%, #111 23%, #000 25%, #111 28%, #000 35%);
+    box-shadow:0 0 25px rgba(255,255,255,0.15);
+    transition:0.6s;
+}
+
+.vinyl::after{
+    content:"";
+    position:absolute;
+    width:40px;
+    height:40px;
+    background:#c79c60;
+    border-radius:50%;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+}
+
+.album{
+    width:140px;
+    height:140px;
+    background:#eee;
+    border-radius:10px;
+    overflow:hidden;
+    z-index:2;
+}
+
+.album img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+.info{
+    margin-left:25px;
+    z-index:2;
+}
+
+/* NUEVO TEXTO */
+.album-title{
+    font-size:20px;
+    color:#d8a45c;
+    font-weight:600;
+}
+
+.year{
+    font-size:14px;
+    color:#aaa;
+    margin-bottom:10px;
+}
+
+.btn{
+    text-decoration:none;
+    background:#d8a45c;
+    color:#000;
+    padding:8px 14px;
+    border-radius:6px;
+    font-size:13px;
+}
+
+.card:hover .vinyl{
+    transform:rotate(40deg);
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- AM -->
+    <div class="card">
+        <div class="vinyl"></div>
+        <div class="album">
+            <img src="Am.jpeg">
+        </div>
+        <div class="info">
+            <div class="album-title">AM</div>
+            <div class="year">2013</div>
+            <a href="#" class="btn">Ver más</a>
+        </div>
+    </div>
+
+    <!-- Favourite Worst Nightmare -->
+    <div class="card">
+        <div class="vinyl"></div>
+        <div class="album">
+            <img src="casa.jpeg">
+        </div>
+        <div class="info">
+            <div class="album-title">Favourite Worst Nightmare</div>
+            <div class="year">2007</div>
+            <a href="#" class="btn">Ver más</a>
+        </div>
+    </div>
+
+    <!-- The Car -->
+    <div class="card">
+        <div class="vinyl"></div>
+        <div class="album">
+            <img src="Carro.jpeg.jpg">
+        </div>
+        <div class="info">
+            <div class="album-title">The Car</div>
+            <div class="year">2022</div>
+            <a href="#" class="btn">Ver más</a>
+        </div>
+    </div>
+
+    <!-- Humbug -->
+    <div class="card">
+        <div class="vinyl"></div>
+        <div class="album">
+            <img src="art.jpeg">
+        </div>
+        <div class="info">
+            <div class="album-title">Humbug</div>
+            <div class="year">2009</div>
+            <a href="#" class="btn">Ver más</a>
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>

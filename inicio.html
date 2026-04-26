@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Jinx Style</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;700&display=swap" rel="stylesheet">
+
+<style>
+body{
+    margin:0;
+    font-family:'Montserrat', sans-serif;
+    background:black;
+    color:white;
+    overflow-x:hidden;
+}
+
+/* FONDO */
+.hero{
+    height:100vh;
+    background:url('portada.png') no-repeat center/cover;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    position:relative;
+}
+
+/* OSCURECER */
+.hero::before{
+    content:"";
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.7);
+}
+
+/* CONTENIDO */
+.content{
+    position:relative;
+    z-index:1;
+}
+
+/* TÍTULO */
+h1{
+    font-size:80px;
+    background:linear-gradient(90deg,#00eaff,#7a00ff);
+    -webkit-background-clip:text;
+    color:transparent;
+}
+
+/* TEXTO */
+p{
+    max-width:80px;
+    margin:auto;
+    opacity:0.8;
+}
+
+/* SCROLL */
+.scroll{
+    position:absolute;
+    bottom:20px;
+    left:50%;
+    transform:translateX(-50%);
+    font-size:14px;
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce{
+    0%,100%{transform:translate(-50%,0);}
+    50%{transform:translate(-50%,10px);}
+}
+
+/* SEGUNDA SECCIÓN */
+.section{
+    padding:80px 20px;
+    background:#0d0d0d;
+    text-align:center;
+}
+
+.cards{
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+.card{
+    background:#181818;
+    width:250px;
+    padding:20px;
+    border-radius:15px;
+    transition:0.3s;
+}
+
+.card:hover{
+    transform:scale(1.05);
+    background:#222;
+}
+</style>
+
+</head>
+
+<body>
+
+<!-- HERO -->
+<div class="hero">
+    <div class="content">
+        <h1>Arctic Monkeys</h1>
+        <p>
+            Un mundo de locos donde los cuerdos son los raros
+        </p>
+    </div>
+
+    <div class="scroll">↓ Scroll Down</div>
+</div>
+
+<!-- SECCIÓN -->
+<div class="section">
+    <h2>Sinopsis</h2>
+
+    <div class="cards">
+        <div class="card">
+            <h3>Historia</h3>
+            <p>La historia se siente mejor cuando no la sigues.</p>
+        </div>
+
+        <div class="card">
+            <h3>Música</h3>
+            <p>La música es impredecible, loca y frenética</p>
+        </div>
+
+        <div class="card">
+            <h3>Mundo</h3>
+            <p>La musica no es solo el eco de voses si no de latidos emocion y dolor.</p>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Arctic Monkeys</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Montserrat:wght@300;600&display=swap" rel="stylesheet">
+
+<style>
+body{
+    margin:0;
+    font-family:'Montserrat', sans-serif;
+    background:black;
+    color:white;
+}
+
+/* FONDO */
+.bg{
+    position:fixed;
+    width:100%;
+    height:100%;
+    background:url('flor.jpg') no-repeat center/cover;
+    filter:brightness(25%);
+    z-index:-1;
+}
+
+/* HEADER */
+.header{
+    display:flex;
+    justify-content:space-between;
+    padding:20px 50px;
+    font-size:18px;
+    letter-spacing:2px;
+}
+
+/* TÍTULO */
+.title{
+    text-align:center;
+    margin:20px;
+}
+
+.title h1{
+    font-family:'Cinzel', serif;
+    font-size:55px;
+    letter-spacing:5px;
+}
+
+/* CONTENEDOR */
+.container{
+    width:80%;
+    margin:auto;
+}
+
+/* CARRUSEL */
+.carousel{
+    position:relative;
+    overflow:hidden;
+    border-radius:15px;
+}
+
+.slides{
+    display:flex;
+    transition:0.6s;
+}
+
+.slide{
+    min-width:100%;
+    position:relative;
+}
+
+.slide img{
+    width:100%;
+    height:400px;
+    object-fit:cover;
+}
+
+/* TEXTO */
+.slide-text{
+    position:absolute;
+    bottom:20px;
+    left:20px;
+    background:rgba(0,0,0,0.6);
+    padding:15px;
+    border-radius:10px;
+}
+
+/* BOTONES */
+.btns{
+    position:absolute;
+    top:50%;
+    width:100%;
+    display:flex;
+    justify-content:space-between;
+}
+
+.btns button{
+    background:rgba(0,0,0,0.6);
+    border:none;
+    color:white;
+    font-size:30px;
+    cursor:pointer;
+}
+
+.btns button:hover{
+    background:white;
+    color:black;
+}
+
+/* DOTS */
+.dots{
+    text-align:center;
+}
+
+.dot{
+    width:10px;
+    height:10px;
+    margin:5px;
+    background:gray;
+    display:inline-block;
+    border-radius:50%;
+    cursor:pointer;
+}
+
+.active{
+    background:white;
+}
+
+/* SECCIÓN */
+.section{
+    margin-top:50px;
+}
+
+.section h2{
+    border-bottom:1px solid gray;
+}
+
+/* INFO */
+.band{
+    display:flex;
+    gap:20px;
+    margin-top:20px;
+}
+
+.band img{
+    width:200px;
+    border-radius:10px;
+}
+
+/* BOTÓN */
+.button{
+    background:white;
+    color:black;
+    padding:10px;
+    border:none;
+    cursor:pointer;
+}
+
+.button:hover{
+    background:gray;
+}
+
+/* GALERÍA */
+.gallery{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+}
+
+.gallery img{
+    width:180px;
+    opacity:0.7;
+    transition:0.3s;
+}
+
+.gallery img:hover{
+    opacity:1;
+    transform:scale(1.1);
+}
+</style>
+</head>
+
+<body>
+
+<div class="bg"></div>
+
+<div class="header">
+    <span>ARCTIC MONKEYS</span>
+    <span>INDIE ROCK</span>
+</div>
+
+<div class="container">
+
+    <div class="title">
+        <h1>ARCTIC MONKEYS</h1>
+    </div>
+
+    <!-- CARRUSEL -->
+    <div class="carousel">
+        <div class="slides" id="slides">
+
+            <div class="slide">
+                <img src="Imagen1_poster.jpg">
+                <div class="slide-text">Arctic Monkeys</div>
+            </div>
+
+            <div class="slide">
+                <img src="imagen2_poster2.jpg">
+                <div class="slide-text">Arctic Monkeys</div>
+            </div>
+
+            <div class="slide">
+                <img src="imagen3_poster.jpg">
+                <div class="slide-text">Arctic Monkeys</div>
+            </div>
+
+        </div>
+
+        <div class="btns">
+            <button onclick="prev()">❮</button>
+            <button onclick="next()">❯</button>
+        </div>
+    </div>
+
+    <!-- DOTS -->
+    <div class="dots">
+        <span class="dot" onclick="go(0)"></span>
+        <span class="dot" onclick="go(1)"></span>
+        <span class="dot" onclick="go(2)"></span>
+    </div>
+
+    <!-- INFO -->
+    <div class="section">
+        <h2>La Banda</h2>
+
+           <div class="band">
+            <img src="AlexTurner.jpg"style="width:50;height:50>
+            <div>
+           <div class="band">
+            <img src="Jaimecook.jpg"style="width:50; height:50;>
+            <div>
+           <div class="band">
+            <img src="Matt helders.jpg"style="width:50; height:50;>
+            <div>
+            <div class="band">
+            <img src="nickomallei.jpg"style="width:50;height:50;>
+            <div>
+
+            
+        <div class="band">
+                       <div>
+                <h3>Historia</h3>
+                <p>
+                    Banda británica de indie rock formada en 2002. 
+                    Destacan por su estilo único, letras profundas y sonido alternativo.
+                </p>
+                <button class="button" onclick="alert('Más info de la banda 🎸')">Ver más</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- GALERÍA -->
+    <div class="section">
+        <h2>Galeria</h2>
+               <img src="a.jpg""width:50;height:50;>
+            <img src="b.jpg""width:50;height:50;>
+            <img src="cj.jpg""width:50;height:50;>
+        </div>
+    </div>
+
+</div>
+
+<script>
+let index = 0;
+const slides = document.getElementById("slides");
+const dots = document.querySelectorAll(".dot");
+
+function update(){
+    slides.style.transform = "translateX(" + (-index * 100) + "%)";
+    dots.forEach(d => d.classList.remove("active"));
+    dots[index].classList.add("active");
+}
+
+function next(){
+    index = (index + 1) % 3;
+    update();
+}
+
+function prev(){
+    index = (index - 1 + 3) % 3;
+    update();
+}
+
+function go(i){
+    index = i;
+    update();
+}
+
+setInterval(next, 4000);
+
+update();
+</script>
+
+</body>
+</html>

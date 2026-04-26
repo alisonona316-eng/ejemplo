@@ -1,0 +1,51 @@
+<!-- AM -->
+<div class="card">
+    <div class="vinyl"></div>
+    <div class="album">
+        <img src="imagen1.jpg" alt="AM">
+    </div>
+    <div class="info">
+        <div class="album-title">AM</div>
+        <div class="year">2013</div>
+        <a href="#" class="btn">Ver más</a>
+    </div>
+</div>
+
+<!-- Favourite Worst Nightmare -->
+<div class="card">
+    <div class="vinyl"></div>
+    <div class="album">
+        <img src="imagen2.jpg" alt="">
+    </div>
+    <div class="info">
+        <div class="album-title">Favourite Worst Nightmare</div>
+        <div class="year">2007</div>
+        <a href="#" class="btn">Ver más</a>
+    </div>
+</div>
+
+<!-- The Car -->
+<div class="card">
+    <div class="vinyl"></div>
+    <div class="album">
+        <img src="imagen3.jpg" alt="">
+    </div>
+    <div class="info">
+        <div class="album-title">The Car</div>
+        <div class="year">2022</div>
+        <a href="#" class="btn">Ver más</a>
+    </div>
+</div>
+
+<!-- Humbug -->
+<div class="card">
+    <div class="vinyl"></div>
+    <div class="album">
+        <img src="imagen4.jpg" alt="">
+    </div>
+    <div class="info">
+        <div class="album-title">Humbug</div>
+        <div class="year">2009</div>
+        <a href="#" class="btn">Ver más</a>
+    </div>
+</div>

@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Spotify Pro Max</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;600&display=swap" rel="stylesheet">
+
+<style>
+body{
+    margin:0;
+    font-family:'Amoresa', sans-serif;
+    background:#121212;
+    color:white;
+}
+
+/* LAYOUT */
+.main{
+    display:flex;
+}
+
+/* SIDEBAR */
+.sidebar{
+    width:220px;
+    background:#000;
+    padding:20px;
+    height:100vh;
+}
+
+.sidebar p{
+    opacity:0.7;
+    cursor:pointer;
+}
+
+/* CONTENIDO */
+.content{
+    flex:1;
+    padding:20px;
+}
+
+/* CARDS */
+.cards{
+    display:flex;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+.card{
+    background:#181818;
+    width:180px;
+    padding:15px;
+    border-radius:10px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.card:hover{
+    background:#282828;
+    transform:scale(1.05);
+}
+
+.card img{
+    width:100%;
+    border-radius:10px;
+}
+
+/* VIDEO */
+video{
+    width:100%;
+    border-radius:10px;
+    margin-top:10px;
+}
+
+/* PLAYER */
+.player{
+    position:fixed;
+    bottom:0;
+    width:100%;
+    background:#181818;
+    display:flex;
+    justify-content:space-between;
+    padding:10px;
+}
+
+/* CONTROLES */
+.controls button{
+    background:none;
+    border:none;
+    color:white;
+    font-size:20px;
+    cursor:pointer;
+}
+
+/* PROGRESO */
+.progress{
+    width:200px;
+}
+
+/* VOLUMEN */
+.volume{
+    width:100px;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="main">
+<!-- CONTENIDO -->
+<div class="content">
+
+    <h2>Canciones</h2>
+
+    <div class="cards">
+
+        <div class="card" onclick="play(0)">
+            <img src="do.jpg">
+            <h4>Do I Wanna Know </h4>
+        </div>
+
+        <div class="card" onclick="play(1)">
+            <img src="wana.jpg">
+            <h4>whyd-you-only-call-me-when-youre-high</h4>
+        </div>
+
+        <div class="card" onclick="play(2)">
+            <img src="be.jpg">
+            <h4>I Wanna Be Yours </h4>
+        </div>
+
+        <div class="card" onclick="play(3)">
+            <img src="yours.jpg">
+            <h4>Snap Out Of It</h4>
+        </div>
+
+    </div>
+
+    <h2>Videos</h2>
+
+    <div class="cards">
+
+        <div class="card">
+            <h4>Arabella</h4>
+            <video controls>
+                <source src="Arctic Monkeys - Arabella (Official Audio).mp4" type="video/mp4">
+            </video>
+        </div>
+
+        <div class="card">
+            <h4>Snap Out Of It</h4>
+            <video controls>
+                <source src="Arctic Monkeys - Snap Out Of It (Official Audio).mp4" type="video/mp4">
+            </video>
+        </div>
+
+    </div>
+
+</div>
+
+</div>
+
+<!-- PLAYER -->
+<div class="player">
+
+    <span id="title">Nada reproduciendo</span>
+
+    <div class="controls">
+        <button onclick="prev()">⏮</button>
+        <button onclick="toggle()">⏯</button>
+        <button onclick="next()">⏭</button>
+    </div>
+
+    <div class="progress">
+        <input type="range" id="progress" value="0">
+    </div>
+
+    <div class="volume">
+        <input type="range" id="volume" min="0" max="1" step="0.1">
+    </div>
+
+</div>
+
+<audio id="audio"></audio>
+
+<script>
+let songs = ["ytmp3free.cc_arctic-monkeys-do-i-wanna-know-official-video-youtubemp3free.org.mp3","ytmp3free.cc_arctic-monkeys-whyd-you-only-call-me-when-youre-high-official-video-youtubemp3free.org.mp3","ytmp3free.cc_i-wanna-be-yours-youtubemp3free.org.mp3","ytmp3free.cc_knee-socks-youtubemp3free.org.mp3"];
+let titles = ["Canción 1","Canción 2","Canción 3","Canción 4"];
+let index = 0;
+
+const audio = document.getElementById("audio");
+const title = document.getElementById("title");
+const progress = document.getElementById("progress");
+const volume = document.getElementById("volume");
+
+/* PLAY */
+function play(i){
+    index = i;
+    audio.src = songs[index];
+    title.textContent = titles[index];
+    audio.play();
+}
+
+/* CONTROLES */
+function toggle(){
+    if(audio.paused){ audio.play(); }
+    else{ audio.pause(); }
+}
+
+function next(){
+    index = (index+1)%songs.length;
+    play(index);
+}
+
+function prev(){
+    index = (index-1+songs.length)%songs.length;
+    play(index);
+}
+
+/* PROGRESO */
+audio.ontimeupdate = ()=>{
+    progress.value = (audio.currentTime / audio.duration)*100;
+}
+
+progress.oninput = ()=>{
+    audio.currentTime = (progress.value/100)*audio.duration;
+}
+
+/* VOLUMEN */
+volume.oninput = ()=>{
+    audio.volume = volume.value;
+}
+</script>
+
+</body>
+</html>

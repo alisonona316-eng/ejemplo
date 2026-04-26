@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Arctic Monkeys</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display&family=Montserrat&display=swap" rel="stylesheet">
+
+<style>
+body{
+    margin:0;
+    font-family:'Montserrat', sans-serif;
+    background:#0A0A0A;
+    color:white;
+}
+
+/* PORTADA */
+.hero{
+    background:url('solo.jpg') no-repeat center/cover;
+    padding:80px 40px;}
+
+.hero h1{
+    font-family:'Playfair Display', serif;
+    font-size:60px;
+    letter-spacing:5px;
+}
+
+/* INFO */
+.info{
+    display:flex;
+    gap:20px;
+    padding:20px 40px;
+}
+
+.info img{
+    width:150px;
+    border-radius:10px;
+}
+
+.text{
+    max-width:600px;
+}
+
+/* GALERÍA */
+.gallery{
+    display:grid;
+    grid-template-columns: repeat(3,1fr);
+    gap:10px;
+    padding:20px 40px;
+}
+
+.gallery img{
+    width:100%;
+    border-radius:8px;
+    transition:0.3s;
+}
+
+.gallery img:hover{
+    transform:scale(1.05);
+}
+
+/* FRASE */
+.quote{
+    text-align:center;
+    padding:20px;
+    font-style:italic;
+}
+
+/* IMÁGENES GRANDES */
+.big{
+    display:grid;
+    grid-template-columns: repeat(4,1fr);
+    gap:10px;
+    padding:20px;
+}
+
+.big img{
+    width:100%;
+    border-radius:8px;
+}
+</style>
+
+</head>
+
+<body>
+
+<!-- PORTADA -->
+<div class="hero">
+    <h1>Arctic Monkeys</h1>
+    <p>la vida del cuerdo es un poco aburrida no crees</p>
+</div>
+
+<!-- INFO -->
+<div class="info">
+    <img src="solo.jpg">
+    <div class="text">
+        <p><strong>Banda:</strong> Arctic Monkeys</p>
+        <p><strong>Tal vez</strong> ¿En un mundo de dementes te crees realmente cuerdo?</p>
+        <p>
+        Solo somos esclavos de nuestros propios pensamientos
+       </p>
+    </div>
+</div>
+
+<!-- GALERÍA -->
+<div class="gallery">
+    <img src="1.jpg">
+    <img src="2.jpg">
+    <img src="3.jpg">
+    <img src="4.jpg">
+    <img src="5.jpg">
+    <img src="6.jpg">
+</div>
+
+<!-- FRASE -->
+<div class="quote">
+    “Do I Wanna Know...”
+</div>
+
+<!-- IMÁGENES GRANDES -->
+<div class="big">
+    <img src="7.jpg">
+    <img src="8.jpg">
+    <img src="imagen2_poster2.jpg">
+    <img src="Imagen1_poster.jpg">
+</div>
+
+</body>
+</html>
